@@ -175,7 +175,8 @@ button,.btn{border-radius:24px;padding-inline:18px}input,select,textarea{border-
 .bar.wait{background:#fff}.bar:not(.wait):not(.clash):not(.done){background:linear-gradient(90deg,#3c4494,#4f79ba)}
 #nav [aria-current=page]{box-shadow:inset 0 3px var(--sky)}
 .trip,.cards>div,.job,details{border-radius:18px}.warn{border-radius:14px}dialog{border-radius:24px}#toast{background:#2c3378;border-color:#63b3e3;border-radius:18px}
-.nums b{font-weight:400;color:var(--blue)}.track i{background:#a9d5ef}.track i,.track u{border-radius:6px}.job{border-top:4px solid var(--sky)}
+.nums b{font-weight:400;color:var(--blue)}.track i{background:#a9d5ef}.track i,.track u{border-radius:6px}.why{border:0;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}.why legend{font-weight:600;margin-bottom:8px}.why label{position:relative}.why input{position:absolute;opacity:0;inset:0;height:100%;margin:0;cursor:pointer}.why span{display:flex;align-items:center;min-height:44px;margin:0;padding:6px 16px;border:1px solid var(--line);border-radius:24px;font-size:15px;font-weight:600}.why input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}.why input:focus-visible+span{outline:3px solid #ff6a5c;outline-offset:2px}
+.job{border-top:4px solid var(--sky)}
 #fab{border-radius:28px;background:linear-gradient(120deg,#3c4494,#4a6cb0)}
 @media(max-width:600px){dialog{border-radius:24px 24px 0 0}}
 @media(min-width:900px){#app.office #top{background:linear-gradient(165deg,#3c4494 35%,#5189c6);color:#fff;box-shadow:none}#app.office #top img{height:auto;width:100%;background:#fff;border-radius:18px;padding:10px 26px}#app.office #top b{display:none}#app.office #top button{background:#fff;color:var(--blue)}
@@ -207,9 +208,10 @@ button,.btn{border-radius:24px;padding-inline:18px}input,select,textarea{border-
 <label class="all">Status<select id="v-off" data-v="off"><option value="">Available</option><option value="1">Off the road</option></select></label></div>
 <p id="verr" class="warn" hidden></p>
 <div class="foot"><button type="button" id="vcancel">Cancel</button><button class="go">Save vehicle</button></div></form></dialog>
-<dialog id="ndlg" aria-labelledby="nt"><form id="nform" autocomplete="off"><h2 id="nt">Decline <span id="n-name"></span></h2>
-<label>Reason for the office (optional)<input id="n-why" maxlength="120" placeholder="e.g. On leave that day"></label>
-<div class="foot"><button type="button" id="ncancel">Cancel</button><button class="go">Decline trip</button></div></form></dialog>
+<dialog id="ndlg" aria-labelledby="nt"><form id="nform" autocomplete="off"><h2 id="nt"><span id="n-verb">Decline</span> <span id="n-name"></span></h2>
+<fieldset class="why"><legend>Why can’t you do this trip?</legend><label><input type="radio" name="why" value="On leave" required><span>On leave</span></label><label><input type="radio" name="why" value="Sick" required><span>Sick</span></label><label><input type="radio" name="why" value="Vehicle not available" required><span>Vehicle not available</span></label><label><input type="radio" name="why" value="Already on another trip" required><span>Already on another trip</span></label><label><input type="radio" name="why" value="Not enough rest time" required><span>Not enough rest time</span></label><label><input type="radio" name="why" value="Other" required><span>Other</span></label></fieldset>
+<label><span id="n-lab">More detail (optional)</span><input id="n-why" maxlength="120"></label>
+<div class="foot"><button type="button" id="ncancel">Keep trip</button><button class="go" id="n-go">Decline trip</button></div></form></dialog>
 <dialog id="pdlg" aria-labelledby="pt"><form id="pform"><h2 id="pt">Choose your own password?</h2>
 <p id="pintro">You signed in with a password someone else set. You can choose your own now, or keep this one.</p>
 <label style="margin-top:14px">New password, at least 8 characters<input id="n-pass" type="password" autocomplete="new-password" minlength="8" required></label>
@@ -341,7 +343,7 @@ function drawTrips(){
  const st=x=>x.l.every(y=>y.d.done)?'done':x.l.some(y=>!y.d.done&&y.d.reply==='no')?'no':x.l.some(y=>!y.d.done&&y.d.reply!=='yes')?'new':'yes';
  const job=x=>{const k=st(x),t=x.t;return `<div class="job"><h3>${esc(t.name)}</h3><p class="soft">${esc([t.client,t.pax&&t.pax+' passengers'].filter(Boolean).join(', '))}</p>${t.phone?`<p>Client: <a href="tel:${esc(t.phone.replace(/[^+\d]/g,''))}" style="color:var(--link)">${esc(t.phone)}</a></p>`:''}${t.notes?`<p>${esc(t.notes)}</p>`:''}
  ${x.l.map(({d,i})=>`<div class="leg"><strong>${fmt(d.date,{weekday:'long',day:'numeric',month:'long'})}${d.time?', '+esc(d.time):''}</strong><p>Pickup: ${esc(d.pickup||'not set')}</p><p>Route: ${esc(d.drops||'not set')}</p><p>Vehicle: ${esc(veh(d.vehicle)?.reg||'not set')}</p>${d.notes?`<p>${esc(d.notes)}</p>`:''}<div class="row">${k==='yes'||k==='done'?`<button class="${d.done?'':'go'}" data-done="${esc(t.id)}|${i}">${d.done?'Done, tap to undo':x.l.length>1?'Day done':'Trip done'}</button>`:''}${d.pickup?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.pickup+', South Africa')}">Pickup on map</a>`:''}</div></div>`).join('')}
- ${k==='new'||k==='no'?`<div class="leg">${k==='no'?`<p class="tag no" style="margin-bottom:10px">You declined this${x.l.find(y=>y.d.why)?`: ${esc(x.l.find(y=>y.d.why).d.why)}`:''}</p>`:''}<div class="row"><button class="go" style="flex:1" data-yes="${esc(t.id)}">Accept trip</button>${k==='new'?`<button class="danger" data-no="${esc(t.id)}">Decline</button>`:''}</div></div>`:''}</div>`};
+ ${k==='yes'?`<div class="leg"><button class="danger" data-no="${esc(t.id)}" data-cancel>I can’t do this trip</button></div>`:''}${k==='new'||k==='no'?`<div class="leg">${k==='no'?`<p class="tag no" style="margin-bottom:10px">You declined this${x.l.find(y=>y.d.why)?`: ${esc(x.l.find(y=>y.d.why).d.why)}`:''}</p>`:''}<div class="row"><button class="go" style="flex:1" data-yes="${esc(t.id)}">Accept trip</button>${k==='new'?`<button class="danger" data-no="${esc(t.id)}">Decline</button>`:''}</div></div>`:''}</div>`};
  $('trips').innerHTML=[['new','Please accept'],['yes','Your trips'],['no','Declined'],['done','Done']].map(([k,h])=>{const l=mine.filter(x=>st(x)===k);return l.length?`<h2>${h} (${l.length})</h2>${l.map(job).join('')}`:''}).join('')||'<h2>No trips yet</h2><p class="soft">Trips the office gives you will show here.</p>';
 }
 /* tour form */
@@ -407,7 +409,10 @@ $('dform').addEventListener('submit',e=>{e.preventDefault();const d=copy(P),mail
   if(old){const x=await sb.from('invites').delete().eq('email',old);if(x.error)return x}return mail?sb.from('invites').insert({email:mail,role:'driver',driver_id:d.id}):a},()=>{$('ddlg').close();toast(`${d.name} saved.`)})});
 $('oform').addEventListener('submit',e=>{e.preventDefault();const m=$('o-email').value.trim().toLowerCase();if([...S.staff,...S.invites].some(x=>x.email===m))return toast('That email already has access or an invite.');act(()=>sb.from('invites').insert({email:m,role:'office'}),()=>{$('o-email').value='';toast(`${m} invited. Send them the portal link.`)})});
 let N=null;
-$('nform').addEventListener('submit',e=>{e.preventDefault();const t=S.tours.find(x=>x.id===N),why=$('n-why').value;act(()=>sb.rpc('driver_reply',{p_tour:t.id,p_accept:false,p_why:why}),()=>{$('ndlg').close();toast(`${t.name} declined. The office will see it in Alerts.`)})});
+const whyNow=()=>document.querySelector('[name=why]:checked')?.value||'';
+$('nform').addEventListener('change',()=>{const o=whyNow()==='Other';$('n-why').required=o;$('n-lab').textContent=o?'Tell the office why':'More detail (optional)';if(o)$('n-why').focus()});
+$('nform').addEventListener('submit',e=>{e.preventDefault();const t=S.tours.find(x=>x.id===N),w=whyNow(),more=$('n-why').value.trim(),verb=$('n-verb').textContent==='Decline'?'declined':'sent back';if(w==='Other'&&!more){$('n-why').value='';$('n-why').reportValidity();return}
+ const why=w==='Other'?more:more?`${w}: ${more}`:w;act(()=>sb.rpc('driver_reply',{p_tour:t.id,p_accept:false,p_why:why}),()=>{$('ndlg').close();toast(`${t.name} ${verb}. The office will see your reason.`)})});
 $('ncancel').onclick=()=>$('ndlg').close();
 $('switch').onclick=async()=>{await sb.auth.signOut();leave()};
 $('q').oninput=()=>{q=$('q').value;drawList()};$('state').onchange=drawList;$('period').onchange=()=>{period=$('period').value;drawTracker()};
@@ -432,7 +437,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(s.mode)setMode(s.mode);
  else if('mypass' in s)askPass(false);
  else if(s.yes){const t=S.tours.find(x=>x.id===s.yes);act(()=>sb.rpc('driver_reply',{p_tour:t.id,p_accept:true}),()=>toast(`${t.name} accepted.`))}
- else if(s.no){N=s.no;$('n-name').textContent=S.tours.find(x=>x.id===N).name;$('n-why').value='';$('ndlg').showModal()}
+ else if(s.no){N=s.no;$('n-name').textContent=S.tours.find(x=>x.id===N).name;$('nform').reset();$('n-why').required=false;$('n-lab').textContent='More detail (optional)';const c='cancel' in s;$('n-verb').textContent=c?'Can’t do':'Decline';$('n-go').textContent=c?'Send to office':'Decline trip';$('ndlg').showModal()}
  else if(s.done){const[t,i]=s.done.split('|'),d=S.tours.find(x=>x.id===t).days[i];act(()=>sb.rpc('driver_done',{p_day:d.id,p_done:!d.done}))}
 });
 if(VIEWS.includes(location.hash.slice(1)))view=location.hash.slice(1);
