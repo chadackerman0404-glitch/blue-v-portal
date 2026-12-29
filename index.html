@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blue V tour diary</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1746c7">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1330);--ink:light-dark(#0d1a40,#eef2ff);--soft:light-dark(#53608a,#a9b5dc);--line:light-dark(#d5dcf0,#2a386b);--pale:light-dark(#edf2ff,#152150);--blue:light-dark(#1746c7,#2b5cf0);--link:light-dark(#1746c7,#9db7ff);--red:light-dark(#c92518,#ff8d80);--redbg:light-dark(#ffe9e6,#4a1a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;font-weight:600;touch-action:manipulation}
+.btn{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+button:disabled{opacity:.35;cursor:default}.go{background:var(--blue);color:#fff;border-color:transparent}.wide{width:100%}.danger{color:var(--red)}
+:focus-visible{outline:3px solid #ff6a5c;outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px}
+label{display:block;font-weight:600;font-size:14px}label>*{margin-top:4px;font-weight:400}
+.soft{color:var(--soft);font-size:15px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}.head h2{font-size:30px;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#start{min-height:100dvh;background:#1746c7;color:#fff;display:grid;grid-template-rows:auto 1fr}
+#start svg{display:block;width:100%;height:min(46dvh,83vw,430px)}
+#start>div{width:100%;max-width:560px;margin:auto;padding:24px 16px 32px;display:grid;gap:14px}
+#start h1{font-size:44px}#start label{font-size:15px}#start select{color:var(--ink)}
+#start .go{background:#fff;color:#1746c7;min-height:52px}#start .alt{background:none;color:#fff;border-color:#fff9;min-height:52px}
+#auth{display:grid;gap:14px}#passlabel{font-weight:600}#start input{color:var(--ink)}#amsg{background:#fff;color:#0d1a40;border-radius:8px;padding:10px 12px;font-weight:600}#wait{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);font-weight:600}
+</style>
+<div id="wait">Opening the diary</div>
+<section id="start" hidden>
+<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A white and blue coach driving past a flat-topped mountain">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc4ff"/><stop offset="1" stop-color="#e8f3ff"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b6fae"/><stop offset="1" stop-color="#14264f"/></linearGradient></defs>
+<rect width="800" height="400" fill="url(#sky)"/><circle cx="640" cy="84" r="36" fill="#fff"/>
+<path d="M0 290C90 250 130 160 190 132L560 124C600 150 640 230 800 280V400H0Z" fill="#7f9fdb"/><path d="M190 132L560 124C575 134 588 150 602 170L470 158 420 190 330 152 260 186 170 146Z" fill="#a9c0ec"/>
+<path d="M0 318C160 270 300 300 440 292S700 262 800 296V400H0Z" fill="#4569b8"/>
+<rect y="346" width="800" height="54" fill="#26365f"/><path d="M0 374H800" stroke="#fff" stroke-width="4" stroke-dasharray="44 34"/>
+<ellipse cx="402" cy="362" rx="232" ry="9" fill="#101b3a"/>
+<path d="M176 212Q178 196 196 196H586Q612 196 618 220L630 296Q632 304 632 312V336Q632 346 620 346H188Q176 346 176 334Z" fill="#fff"/>
+<path d="M176 300H631L632 336Q632 346 620 346H188Q176 346 176 334Z" fill="#1746c7"/><path d="M176 290H629L630 300H176Z" fill="#ff5a4a"/>
+<path d="M190 214H556V270H190Z" fill="url(#gl)"/><path d="M570 214H594Q604 214 607 226L616 278H570Z" fill="url(#gl)"/>
+<g fill="#fff"><rect x="246" y="212" width="5" height="60"/><rect x="308" y="212" width="5" height="60"/><rect x="370" y="212" width="5" height="60"/><rect x="432" y="212" width="5" height="60"/><rect x="494" y="212" width="5" height="60"/></g>
+<rect x="616" y="306" width="15" height="12" rx="3" fill="#ffe9a8"/>
+<g fill="#111b36"><circle cx="266" cy="342" r="27"/><circle cx="542" cy="342" r="27"/></g><g fill="#c9d3ea"><circle cx="266" cy="342" r="13"/><circle cx="542" cy="342" r="13"/></g>
+</svg>
+<div><h1>Blue V tour diary</h1><p id="lede">Staff sign in</p>
+<form id="auth"><p id="amsg" role="status" hidden></p>
+<label id="l-email">Email<input id="a-email" type="email" autocomplete="username" required></label>
+<label id="l-pass"><span id="passlabel">Password</span><input id="a-pass" type="password" autocomplete="current-password" minlength="8" required></label>
+<button class="go" id="a-go">Sign in</button></form>
+<div class="row" id="alinks"><button class="alt" type="button" data-mode="up">First time here</button><button class="alt" type="button" data-mode="forgot">Forgot password</button><button class="alt" type="button" data-mode="in">Back to sign in</button></div></div></section>
+
+<style>
+#app{min-height:100dvh}
+#top{position:sticky;top:0;z-index:5;background:#1746c7;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px}
+#top b{font:700 22px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}#top button{background:none;color:#fff;border-color:#fff7;font-size:15px}
+#nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{border:0;border-radius:0;background:none;padding:7px 2px 6px;min-height:56px;font-size:13px;color:var(--soft);display:grid;justify-items:center;gap:1px;position:relative}
+#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav [aria-current=page]{color:var(--link);box-shadow:inset 0 3px var(--link)}
+#badge{position:absolute;top:4px;left:calc(50% + 6px);background:#d42a1c;color:#fff;border-radius:10px;min-width:20px;padding:0 5px;font-size:13px;line-height:20px}
+main{padding:16px 16px 150px;max-width:1240px;width:100%;margin:auto}
+@media(min-width:900px){
+ #app.office{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:100dvh}
+ #app.office #top{position:static;grid-column:1;grid-row:1;flex-direction:column;align-items:stretch;justify-content:space-between;padding:22px 16px}#app.office #top b{font-size:28px}
+ #app.office #nav{position:static;grid-column:1;grid-row:1;align-self:start;margin:104px 0 0;display:block;background:none;border:0;padding:0 8px;z-index:6}
+ #nav button{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:8px 12px;font-size:17px;color:#fff;border-radius:8px}
+ #nav button:hover{background:#ffffff1f}#nav button[aria-current=page]{background:#fff;color:#1746c7;box-shadow:none}#badge{position:static;margin-left:auto}
+ #app.office main{grid-column:2;grid-row:1;overflow-y:auto;height:100dvh;padding:26px 28px 40px}
+}
+</style>
+<div id="app" hidden>
+<header id="top"><b id="name">Blue V tour diary</b><button id="switch">Sign out</button></header>
+<nav id="nav" aria-label="Sections">
+<button data-go="calendar"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Calendar</button>
+<button data-go="tours"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Tours</button>
+<button data-go="fleet"><svg viewBox="0 0 24 24"><path d="M3 6h17l1 6v5H3zM3 12h18M9 6v6M15 6v6"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Fleet</button>
+<button data-go="tracker"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Tracker</button>
+<button data-go="alerts"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg>Alerts<span id="badge" hidden></span></button></nav>
+<main>
+<style>
+main>section{scroll-margin-top:90px}
+#calendar{display:grid;gap:18px}
+.month{display:flex;gap:8px;align-items:center;margin-bottom:8px}.month h2{flex:1;font-size:clamp(24px,6.5vw,32px)}
+.week,.names{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.names{font-size:14px;font-weight:600;color:var(--soft);padding-bottom:4px}.names span{padding-left:6px}
+#weeks{touch-action:pan-y}
+.week{grid-template-rows:30px;grid-auto-rows:9px;border-top:1px solid var(--line)}
+.day{border:0;border-radius:0;background:none;padding:2px 6px;text-align:left;display:flex;align-items:flex-start;min-height:54px;margin-bottom:2px}
+.day[aria-pressed=true]{background:var(--pale);box-shadow:inset 0 0 0 2px var(--link);border-radius:6px}
+.bar{z-index:1;min-height:0;height:7px;margin:0 3px;padding:0;border:0;border-radius:4px;background:var(--blue);color:#fff;font-size:0;pointer-events:none;overflow:hidden}
+.bar.wait{background:var(--bg);color:var(--ink);border:1.5px solid var(--link)}.bar.clash{background:#d42a1c}.bar.done{background:#64708f}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;color:var(--soft)}.key i{display:inline-block;position:static;width:22px;height:9px;margin:0 6px 0 0}
+.trip{display:block;width:100%;text-align:left;font-weight:400;background:var(--pale);border:0;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.trip b{font-size:17px;display:block}.trip span{display:block;font-size:15px}
+.tag{font-weight:600;font-size:15px}.tag.yes{color:var(--link)}.tag.no,.off{color:var(--red);font-weight:600}
+.warn{background:var(--redbg);color:var(--red);border-radius:8px;padding:8px 12px;font-size:15px;font-weight:600;margin-top:8px}
+#side h2{font-size:24px;margin-bottom:12px}#side .wide{display:none}
+#nudge{grid-column:1/-1;width:100%;text-align:left;margin:0;border:0}
+#fab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:4;min-height:52px;padding-inline:20px;border-radius:26px;box-shadow:0 4px 14px #0005}
+@media(min-width:900px){#fab{display:none}#side .wide{display:block}
+ .week{grid-template-rows:32px;grid-auto-rows:27px}.day{border-left:1px solid var(--line);min-height:92px;margin:0}.day:first-child{border-left:0}.day:hover{background:var(--pale)}.day[aria-pressed=true]{border-radius:0}
+ .bar{height:24px;padding:0 7px;border-radius:5px;font-size:13px;line-height:24px;text-align:left;white-space:nowrap;text-overflow:ellipsis;pointer-events:auto}.bar.wait{line-height:21px}.bar:hover{filter:brightness(1.12)}}
+@media(min-width:1080px){#calendar{grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:24px}#side{position:sticky;top:0}}
+</style>
+<section id="calendar" data-view>
+<button id="nudge" class="warn" data-go="alerts" hidden></button>
+<div><div class="month"><h2 id="mname"></h2><button id="today">Today</button><button id="prev" aria-label="Previous month">Back</button><button id="next" aria-label="Next month">Next</button></div>
+<div class="names"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div id="weeks"></div>
+<p class="key"><span><i class="bar"></i>Accepted</span><span><i class="bar wait"></i>Waiting for driver</span><span><i class="bar clash"></i>Double booked</span><span><i class="bar done"></i>Done</span></p></div>
+<aside id="side"></aside><button class="go" id="fab" data-add>Add tour</button></section>
+<style>
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:10px;margin-bottom:8px}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 12px}#list h3{font-size:21px;margin:18px 0 10px}
+</style>
+<section id="tours" data-view><div class="head"><h2>Tours</h2><button class="go" data-add>Add tour</button></div>
+<div class="find"><label>Search<input id="q" type="search" autocomplete="off" placeholder="Tour, client, driver, vehicle"></label><label>Show<select id="state"><option value="">All tours</option><option value="wait">Waiting for driver</option><option value="no">Declined</option><option value="done">Done</option></select></label></div>
+<p class="soft" id="found" aria-live="polite"></p><div id="list"></div></section>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.cards>div{background:var(--pale);border-radius:10px;padding:14px}.cards h3{font-size:23px}.cards .row{margin-top:10px}
+</style>
+<section id="fleet" data-view><div class="head"><h2>Vehicles</h2><button class="go" id="addveh">Add a vehicle</button></div><div class="cards" id="vehicles"></div>
+<div class="head" style="margin-top:32px"><h2>Drivers</h2><button class="go" id="adddrv">Add a driver</button></div><div class="cards" id="drivers"></div>
+<div class="head" style="margin-top:32px"><h2>Office logins</h2></div><form id="oform" class="row" style="margin-bottom:12px"><label style="flex:1 1 220px;max-width:360px">Invite someone to the office<input id="o-email" type="email" required autocomplete="off" placeholder="name@example.com"></label><button class="go" style="align-self:end">Invite</button></form><div class="cards" id="office"></div></section>
+<style>
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}@media(min-width:620px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nums b{display:block;font:700 42px/1 "Barlow Semi Condensed",Barlow,sans-serif}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}.three h3{font-size:22px;margin-bottom:6px}
+.count{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;width:100%;border:0;background:none;padding:7px 4px;text-align:left;font-weight:400}.count:hover{background:var(--pale)}
+.track{grid-column:1/-1;height:12px}.track i{display:block;height:100%;border-radius:3px;background:color-mix(in srgb,var(--blue) 35%,var(--bg))}.track u{display:block;height:100%;border-radius:3px;background:var(--blue)}
+</style>
+<section id="tracker" data-view><div class="head"><h2>Trip tracker</h2><label style="flex:0 1 200px">Month<select id="period"></select></label></div>
+<div class="nums" id="nums"></div><div class="three" id="three"></div>
+<p class="soft" style="margin-top:18px">Light blue is booked, dark blue is done. A tour counts once, however many days it runs. If drivers swap during a tour, it counts for each of them. Tap a name to see the tours.</p></section>
+<section id="alerts" data-view><div class="head"><h2>Alerts</h2></div><div id="alist"></div></section>
+<style>
+.job{background:var(--pale);border-radius:12px;padding:16px;margin-bottom:14px}.job h3{font-size:26px}.job .leg{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.job .row{margin-top:10px}#trips h2{font-size:24px;margin:22px 0 12px}
+#trips{max-width:680px;margin:auto}
+</style>
+<section id="trips" data-view></section>
+</main></div>
+<style>
+dialog{border:0;padding:0;width:min(720px,100%);max-width:100%;max-height:94dvh;border-radius:14px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#060c22b0}
+dialog form{padding:18px 16px 0}dialog h2{font-size:28px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.all{grid-column:1/-1}
+details{background:var(--pale);border-radius:10px;margin-top:10px}summary{padding:12px 14px;font-weight:600;cursor:pointer}details .g{padding:0 14px 14px}
+.foot{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;padding:12px 0;margin-top:16px;border-top:1px solid var(--line);z-index:2}.foot .go{flex:1}
+@media(max-width:600px){dialog{width:100%;margin:auto 0 0;border-radius:14px 14px 0 0}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+#toast{position:fixed;inset:auto 16px calc(72px + env(safe-area-inset-bottom,0px));z-index:9;margin:auto;max-width:460px;background:#0d1a40;color:#fff;border:1px solid #4d62a8;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:56px}#toast button{background:none;color:#fff;border-color:#fff8}
+</style>
+<dialog id="tdlg" aria-labelledby="tt"><form id="tform" autocomplete="off"><div class="head"><h2 id="tt"></h2><button type="button" id="tcopy">Duplicate</button></div>
+<div class="g">
+<label class="all">Tour name<input id="f-name" data-k="name" required placeholder="e.g. Winelands day trip"></label>
+<label>First day<input type="date" id="f-start" min="2027-01-01" required></label>
+<label>Last day<input type="date" id="f-end" min="2027-01-01" required></label>
+<label class="all">Vehicle<select id="f-veh"></select></label>
+<label class="all">Driver<select id="f-drv"></select></label>
+<label>Client<input id="f-client" data-k="client"></label>
+<label>Contact number<input id="f-phone" data-k="phone" type="tel"></label>
+<label>Passengers<input id="f-pax" data-k="pax" type="number" min="1" inputmode="numeric"></label>
+<label>Trailer<select id="f-trailer" data-k="trailer"><option value="">Not needed</option><option value="1">Trailer needed</option></select></label>
+<label class="all">General notes<input id="f-notes" data-k="notes"></label></div>
+<div id="warns" aria-live="polite"></div>
+<h3 style="font-size:22px;margin-top:20px">Day by day</h3><p class="soft">The vehicle and driver above fill in for every day. Change only the days that differ.</p>
+<div id="days"></div>
+<div class="foot"><button type="button" id="tdel" class="danger">Delete</button><button type="button" id="tcancel">Cancel</button><button class="go">Save tour</button></div></form></dialog>
+<dialog id="vdlg" aria-labelledby="vt"><form id="vform" autocomplete="off"><h2 id="vt"></h2><div class="g">
+<label>Registration<input id="v-reg" data-v="reg" required placeholder="CA 555-000"></label>
+<label>Seats<input id="v-seats" data-v="seats" type="number" min="1" inputmode="numeric" required></label>
+<label class="all">Type or name<input id="v-type" data-v="type" required placeholder="e.g. Luxury coach"></label>
+<label class="all">Licence disc expiry date<input id="v-exp" data-v="exp" type="date"></label>
+<label>Tow bar<select id="v-tow" data-v="tow"><option value="">No</option><option value="1">Yes</option></select></label>
+<label>Toilet<select id="v-toilet" data-v="toilet"><option value="">No</option><option value="1">Yes</option></select></label>
+<label class="all">Status<select id="v-off" data-v="off"><option value="">Available</option><option value="1">Off the road</option></select></label></div>
+<p id="verr" class="warn" hidden></p>
+<div class="foot"><button type="button" id="vcancel">Cancel</button><button class="go">Save vehicle</button></div></form></dialog>
+<dialog id="ndlg" aria-labelledby="nt"><form id="nform" autocomplete="off"><h2 id="nt">Decline <span id="n-name"></span></h2>
+<label>Reason for the office (optional)<input id="n-why" maxlength="120" placeholder="e.g. On leave that day"></label>
+<div class="foot"><button type="button" id="ncancel">Cancel</button><button class="go">Decline trip</button></div></form></dialog>
+<dialog id="pdlg" aria-labelledby="pt"><form id="pform"><h2 id="pt">Choose your own password?</h2>
+<p id="pintro">You signed in with a password someone else set. You can choose your own now, or keep this one.</p>
+<label style="margin-top:14px">New password, at least 8 characters<input id="n-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+<p id="perr" class="warn" role="alert" hidden></p>
+<div class="foot"><button type="button" id="pkeep">Keep this password</button><button class="go">Change password</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<dialog id="ddlg" aria-labelledby="dt"><form id="dform" autocomplete="off"><h2 id="dt"></h2><div class="g">
+<label class="all">Name and surname<input id="p-name" required></label><label class="all">Cell number<input id="p-phone" type="tel"></label><label class="all">Email for their login (optional)<input id="p-email" type="email" autocomplete="off"></label></div><p class="soft" id="p-note" style="margin-top:8px">They open the portal, tap First time here and use this email.</p>
+<div class="foot"><button type="button" id="dcancel">Cancel</button><button class="go">Save driver</button></div></form></dialog>
+<script src="supabase.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),
+dt=s=>new Date(s+'T00:00:00Z'),add=(s,n)=>new Date(+dt(s)+n*864e5).toISOString().slice(0,10),
+gap=(a,b)=>Math.round((dt(b)-dt(a))/864e5),fmt=(s,o={weekday:'short',day:'numeric',month:'short'})=>dt(s).toLocaleDateString('en-ZA',{...o,timeZone:'UTC'}),
+id=()=>crypto.randomUUID(),copy=o=>JSON.parse(JSON.stringify(o));
+let who=null,S={tours:[],vehicles:[],drivers:[],staff:[],invites:[]},view='calendar',ym='2027-01',sel='2027-01-05',q='',period='',D=null,V=null,mainV='',mainD='',vback=null,timer;
+const now=new Date(),today=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),LEAD=21;
+const veh=i=>S.vehicles.find(v=>v.id===i),drv=i=>S.drivers.find(d=>d.id===i),vname=v=>v?`${v.reg}, ${v.type}, ${v.seats} seats`:'No vehicle yet',
+busy=(k,val,date,not)=>val&&S.tours.find(t=>t.id!==not&&t.days.some(d=>d.date===date&&d[k]===val)),
+clash=t=>t.days.some(d=>busy('vehicle',d.vehicle,d.date,t.id)||busy('driver',d.driver,d.date,t.id)),
+waiting=t=>t.days.some(d=>d.driver&&!d.done&&d.reply!=='yes'),
+expText=v=>{const n=gap(today,v.exp);return n<0?`expired on ${fmt(v.exp,{day:'numeric',month:'long',year:'numeric'})}`:n===0?'expires today':`expires in ${n} day${n===1?'':'s'}, on ${fmt(v.exp,{day:'numeric',month:'long',year:'numeric'})}`},
+dueSoon=v=>v.exp&&gap(today,v.exp)<=LEAD,
+toast=(m,undo)=>{clearTimeout(timer);$('toast').hidden=false;$('toast').firstChild.textContent=m;const b=$('toast').lastChild;b.hidden=!undo;b.onclick=()=>{$('toast').hidden=true;undo()};timer=setTimeout(()=>$('toast').hidden=true,7000)};
+
+
+const VIEWS=['calendar','tours','fleet','tracker','alerts'];
+/* data: everything lives in Supabase, and its rules decide who sees what */
+const sb=supabase.createClient('https://oudzuccwiymericjxwqf.supabase.co','sb_publishable_Q_slRmJ6dYUT1GjC6DPVNg_vIQaO8Ek');
+const HOME=location.origin+location.pathname;
+async function all(table,order){const out=[];for(let i=0;;i+=1000){const{data,error}=await sb.from(table).select('*').order(order).order(table==='invites'?'email':table==='staff'?'user_id':'id').range(i,i+999);if(error)throw error;out.push(...data);if(data.length<1000)return out}}
+const flag=b=>b?'1':'';
+async function load(){
+ const office=who.role==='office',[ts,ds,vs,dr,st,iv]=await Promise.all([all('tours','name'),all('tour_days','date'),all('vehicles','reg'),all('drivers','name'),office?all('staff','email'):[],office?all('invites','email'):[]]);
+ const by={};ds.forEach(d=>(by[d.tour_id]??=[]).push({id:d.id,date:d.date,time:(d.pickup_time||'').slice(0,5),pickup:d.pickup,drops:d.drops,vehicle:d.vehicle_id||'',driver:d.driver_id||'',notes:d.notes,done:d.done,reply:d.reply,why:d.why}));
+ S={tours:ts.filter(t=>by[t.id]).map(t=>({id:t.id,name:t.name,client:t.client,phone:t.phone,pax:t.pax??'',trailer:flag(t.trailer),notes:t.notes,days:by[t.id]})),
+  vehicles:vs.map(v=>({id:v.id,reg:v.reg,type:v.type,seats:v.seats,exp:v.licence_expiry||'',tow:flag(v.tow_bar),toilet:flag(v.toilet),off:flag(v.off_road)})),drivers:dr.map(d=>({id:d.id,name:d.name,phone:d.phone})),staff:st,invites:iv};
+}
+const plain=e=>{const m=e?.message||String(e);return e?.code==='23503'?'That is still used on a tour, so it can’t be removed.':e?.code==='23505'?'That is already on the list.':/fetch|network/i.test(m)?'No connection. Nothing was saved, so try again.':m};
+/* every change goes through here: send it, reload, then say what happened */
+let working=false;
+async function act(send,after){
+ if(working)return false;working=true;document.body.style.cursor='progress';
+ try{const res=await send();for(const x of[res].flat())if(x?.error)throw x.error;await load();after?.();draw();return true}
+ catch(e){toast(plain(e));return false}finally{working=false;document.body.style.cursor=''}
+}
+const row=v=>({id:v.id,reg:v.reg,type:v.type.trim(),seats:+v.seats,licence_expiry:v.exp||null,tow_bar:!!v.tow,toilet:!!v.toilet,off_road:!!v.off});
+const putTour=t=>sb.rpc('save_tour',{p:{...t,pax:String(t.pax??''),trailer:!!t.trailer}});
+if(today>=ym+'-01'){sel=today;ym=today.slice(0,7)}
+const replyTag=d=>!d.driver?'':d.done?'<span class="tag">Done</span>':d.reply==='yes'?'<span class="tag yes">Accepted by driver</span>':d.reply==='no'?'<span class="tag no">Declined by driver</span>':'<span class="tag">Waiting for driver to accept</span>',
+long=s=>fmt(s,{day:'numeric',month:'short',year:'numeric'}),span=t=>t.days.length>1?`${fmt(t.days[0].date)} to ${fmt(t.days.at(-1).date)}`:fmt(t.days[0].date),
+names=(t,k)=>[...new Set(t.days.map(d=>d[k]).filter(Boolean))].map(i=>k==='driver'?drv(i)?.name:veh(i)?.reg).filter(Boolean),
+isDone=t=>t.days.every(d=>d.done);
+
+function go(v){view=v;if(location.hash!=='#'+v)location.hash=v;draw();scrollTo(0,0);document.querySelector('main').scrollTop=0}
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==view){view=v;draw()}});
+function draw(){
+ $('wait').hidden=true;$('start').hidden=!!who;$('app').hidden=!who;if(!who)return;
+ const off=who.role==='office',v=off?view:'trips';
+ $('app').className=who.role;$('nav').hidden=!off;$('name').textContent=off?'Blue V tour diary':drv(who.id)?.name||'My trips';
+ document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.id!==v);
+ document.querySelectorAll('#nav button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(!off)return drawTrips();
+ const n=alerts().length;$('badge').hidden=!n;$('badge').textContent=n;$('nudge').hidden=!n;$('nudge').textContent=`${n} ${n===1?'thing needs':'things need'} attention. See alerts.`;
+ ({calendar(){drawCal();drawSide()},tours:drawList,fleet:drawFleet,tracker:drawTracker,alerts:drawAlerts})[v]();
+}
+function drawCal(){
+ const first=ym+'-01',lead=(dt(first).getUTCDay()+6)%7;let w=add(first,-lead),h='';
+ $('mname').textContent=fmt(first,{month:'long',year:'numeric'});$('prev').disabled=ym<='2027-01';
+ while(w.slice(0,7)<=ym){
+  const end=add(w,6),lanes=[],bars=S.tours.filter(t=>t.days[0].date<=end&&t.days.at(-1).date>=w).sort((a,b)=>a.days[0].date<b.days[0].date?-1:1).map(t=>{
+   const a=Math.max(0,gap(w,t.days[0].date)),b=Math.min(6,gap(w,t.days.at(-1).date));let l=lanes.findIndex(x=>x<a);if(l<0)l=lanes.length;lanes[l]=b;
+   return `<button class="bar ${clash(t)?'clash':t.days.every(d=>d.done)?'done':waiting(t)?'wait':''}" data-tour="${esc(t.id)}" title="${esc(t.name)}" style="grid-row:${l+2};grid-column:${a+1}/${b+2}">${esc(t.name)}</button>`});
+  h+='<div class="week">';
+  for(let i=0;i<7;i++){const d=add(w,i),pos=`style="grid-column:${i+1};grid-row:1/span ${Math.max(3,lanes.length+2)}"`;
+   h+=d<'2027-01-01'?`<span class="day" ${pos}></span>`:`<button class="day" data-day="${d}" aria-pressed="${d===sel}" aria-label="${fmt(d,{weekday:'long',day:'numeric',month:'long'})}" ${pos}><span ${d.slice(0,7)!==ym?'style="opacity:.45"':''}>${+d.slice(8)}</span></button>`}
+  h+=bars.join('')+'</div>';w=add(w,7);
+ }
+ $('weeks').innerHTML=h;
+}
+function drawSide(){
+ const list=S.tours.filter(t=>t.days.some(d=>d.date===sel));
+ $('side').innerHTML=`<h2>${fmt(sel,{weekday:'long',day:'numeric',month:'long'})}</h2>`+(list.map(t=>{const n=t.days.findIndex(d=>d.date===sel),d=t.days[n];
+  return `<button class="trip" data-tour="${esc(t.id)}"><b>${esc(t.name)}</b>${t.days.length>1?`<span>Day ${n+1} of ${t.days.length}</span>`:''}<span>${esc([d.time,d.pickup].filter(Boolean).join(', ')||'Pickup not set')}</span><span>${esc(veh(d.vehicle)?.reg||'No vehicle yet')}, ${esc(drv(d.driver)?.name||'no driver yet')}</span>${replyTag(d)}${clash(t)?'<span class="danger"><strong>Double booking, tap to check</strong></span>':''}</button>`}).join('')||'<p class="soft" style="margin-bottom:12px">Nothing booked on this day.</p>')
+ +`<button class="go wide" data-add>Add a tour on ${fmt(sel,{day:'numeric',month:'long'})}</button>`;
+}
+
+function alerts(){
+ const a=[];
+ S.tours.forEach(t=>{if(isDone(t))return;const open=(m,b)=>a.push({at:t.days[0].date,m,b:`<button data-tour="${esc(t.id)}">${b}</button>`});
+  for(const i of new Set(t.days.filter(d=>d.reply==='no').map(d=>d.driver))){const d=t.days.find(d=>d.driver===i&&d.reply==='no');open(`${drv(i)?.name||'A driver'} declined ${t.name}, ${fmt(d.date)}${d.why?`: ${d.why}`:''}.`,'Change driver')}
+  if(clash(t))open(`${t.name}, ${span(t)}, has a double booking.`,'Check tour');
+  const miss=['vehicle','driver'].filter(k=>t.days.some(d=>!d[k]));if(miss.length)open(`${t.name}, ${span(t)}, still needs a ${miss.join(' and a ')}.`,'Finish tour')});
+ S.vehicles.filter(dueSoon).forEach(v=>a.push({at:v.exp,m:`${v.reg}: licence disc ${expText(v)}.`,b:`<button data-ved="${esc(v.id)}">Update date</button>`}));
+ return a.sort((x,y)=>x.at<y.at?-1:1);
+}
+function drawAlerts(){
+ const w=S.tours.filter(t=>!isDone(t)&&t.days.some(d=>d.driver&&!d.done&&!d.reply)).sort((a,b)=>a.days[0].date<b.days[0].date?-1:1);
+ $('alist').innerHTML=(alerts().map(x=>`<div class="warn row" style="justify-content:space-between"><span style="flex:1 1 220px">${esc(x.m)}</span><span style="color:var(--ink)">${x.b}</span></div>`).join('')||'<p>Nothing needs fixing.</p>')
+ +`<h3 style="font-size:24px;margin:28px 0 12px">Waiting for drivers to accept</h3><div class="lst">${w.map(tourCard).join('')||'<p class="soft">Every driver has answered.</p>'}</div>`;
+}
+const tourCard=t=>`<button class="trip" data-tour="${esc(t.id)}"><b>${esc(t.name)}</b><span>${span(t)}</span><span>${esc(t.client||'No client')}</span><span>${esc(names(t,'vehicle').join(', ')||'No vehicle yet')}, ${esc(names(t,'driver').join(', ')||'no driver yet')}</span>${replyTag(isDone(t)?t.days[0]:t.days.find(d=>d.reply==='no')||t.days.find(d=>!d.done&&d.reply!=='yes')||t.days.find(d=>!d.done))}</button>`;
+function drawList(){
+ const s=q.trim().toLowerCase(),st=$('state').value;if($('q').value!==q)$('q').value=q;
+ const l=S.tours.filter(t=>(!s||[t.name,t.client,...names(t,'driver'),...names(t,'vehicle')].join(' ').toLowerCase().includes(s))&&(!st||(st==='done'?isDone(t):!isDone(t)&&(st==='no'?t.days.some(d=>d.reply==='no'):t.days.some(d=>d.driver&&!d.done&&!d.reply))))).sort((a,b)=>a.days[0].date<b.days[0].date?-1:1);
+ $('found').textContent=`${l.length} ${l.length===1?'tour':'tours'}`;
+ $('list').innerHTML=[...new Set(l.map(t=>t.days[0].date.slice(0,7)))].map(m=>`<h3>${fmt(m+'-01',{month:'long',year:'numeric'})}</h3><div class="lst">${l.filter(t=>t.days[0].date.startsWith(m)).map(tourCard).join('')}</div>`).join('');
+}
+const used=(k,i)=>S.tours.filter(t=>t.days.some(d=>d[k]===i)).length,on=n=>n?`On ${n} tour${n>1?'s':''}`:'No tours yet';
+const login=d=>{const s=S.staff.find(x=>x.driver_id===d.id),i=S.invites.find(x=>x.driver_id===d.id);return s?`Login: ${s.email}`:i?`Invited: ${i.email}`:'No login yet'};
+function drawFleet(){$('oform').hidden=!who.sup;
+ $('office').innerHTML=[...S.staff.filter(x=>x.role==='office').map(x=>`<div><strong style="overflow-wrap:anywhere">${esc(x.email)}</strong><p class="soft">${[x.user_id===who.uid&&'You',x.is_super?'Super user, also manages office logins':'Office'].filter(Boolean).join('. ')}</p>${x.user_id===who.uid?'<div class="row"><button data-mypass>Change password</button></div>':!who.sup?'':`<div class="row"><button class="danger" data-sdel="${esc(x.user_id)}">Remove access</button></div>`}</div>`),...S.invites.filter(x=>x.role==='office').map(x=>`<div><strong style="overflow-wrap:anywhere">${esc(x.email)}</strong><p class="soft">Invited, not signed in yet</p>${who.sup?`<div class="row"><button class="danger" data-idel="${esc(x.email)}">Cancel invite</button></div>`:''}</div>`)].join('');
+ $('vehicles').innerHTML=S.vehicles.map(v=>`<div><h3>${esc(v.reg)}</h3><p>${esc(v.type)}, ${esc(v.seats)} seats</p>${v.tow||v.toilet?`<p>${[v.tow&&'Tow bar',v.toilet&&'Toilet'].filter(Boolean).join(', ')}</p>`:''}<p class="${v.off?'off':'soft'}">${v.off?'Off the road':on(used('vehicle',v.id))}</p><p class="${dueSoon(v)?'off':'soft'}">${v.exp?`Licence disc ${expText(v)}`:'No licence disc date yet'}</p><div class="row"><button data-ved="${esc(v.id)}">Edit</button><button class="danger" data-vdel="${esc(v.id)}">Remove</button></div></div>`).join('')||'<p>No vehicles yet. Add the first one.</p>';
+ $('drivers').innerHTML=S.drivers.map(d=>`<div><h3>${esc(d.name)}</h3><p>${esc(d.phone||'No cell number yet')}</p><p class="soft" style="overflow-wrap:anywhere">${esc(login(d))}</p><p class="soft">${on(used('driver',d.id))}</p><div class="row"><button data-ded="${esc(d.id)}">Edit</button><button class="danger" data-ddel="${esc(d.id)}">Remove</button></div></div>`).join('')||'<p>No drivers yet. Add the first one.</p>';
+}
+function drawTracker(){
+ const ms=[...new Set(S.tours.map(t=>t.days[0].date.slice(0,7)))].sort();if(!ms.includes(period))period='';
+ $('period').innerHTML='<option value="">All months</option>'+ms.map(m=>`<option value="${m}" ${m===period?'selected':''}>${fmt(m+'-01',{month:'long',year:'numeric'})}</option>`).join('');
+ const T=S.tours.filter(t=>t.days[0].date.startsWith(period)),num=n=>n.toLocaleString('en-ZA');
+ $('nums').innerHTML=[['Tours booked',T.length],['Tours done',T.filter(isDone).length],['Days on the road',T.reduce((a,t)=>a+t.days.length,0)],['Passengers',T.reduce((a,t)=>a+(+t.pax||0),0)]].map(x=>`<div><b>${num(x[1])}</b>${x[0]}</div>`).join('');
+ const card=(h,get)=>{const m={};T.forEach(t=>get(t).forEach(([n,done])=>{const r=m[n]??={n,all:0,done:0};r.all++;if(done)r.done++}));const l=Object.values(m).sort((a,b)=>b.all-a.all||a.n.localeCompare(b.n)),mx=l[0]?.all||1;
+  return `<div><h3>${h}</h3>${l.map(r=>`<button class="count" data-find="${esc(r.n)}"><span>${esc(r.n)}</span><span><strong>${r.all}</strong> booked, ${r.done} done</span><span class="track"><i style="width:${r.all/mx*100}%"><u style="width:${r.done/r.all*100}%"></u></i></span></button>`).join('')||'<p class="soft">No trips in this month.</p>'}</div>`};
+ const by=(k,f)=>t=>[...new Set(t.days.map(d=>d[k]).filter(Boolean))].map(i=>[f(i),t.days.every(d=>d[k]!==i||d.done)]);
+ $('three').innerHTML=card('Drivers',by('driver',i=>drv(i)?.name||'Removed'))+card('Vehicles',by('vehicle',i=>veh(i)?.reg||'Removed'))+card('Clients',t=>[[t.client||'No client',isDone(t)]]);
+}
+function drawTrips(){
+ const me=who.id,mine=S.tours.map(t=>({t,l:t.days.map((d,i)=>({d,i})).filter(x=>x.d.driver===me)})).filter(x=>x.l.length).sort((a,b)=>a.l[0].d.date<b.l[0].d.date?-1:1);
+ const st=x=>x.l.every(y=>y.d.done)?'done':x.l.some(y=>!y.d.done&&y.d.reply==='no')?'no':x.l.some(y=>!y.d.done&&y.d.reply!=='yes')?'new':'yes';
+ const job=x=>{const k=st(x),t=x.t;return `<div class="job"><h3>${esc(t.name)}</h3><p class="soft">${esc([t.client,t.pax&&t.pax+' passengers'].filter(Boolean).join(', '))}</p>${t.phone?`<p>Client: <a href="tel:${esc(t.phone.replace(/[^+\d]/g,''))}" style="color:var(--link)">${esc(t.phone)}</a></p>`:''}${t.notes?`<p>${esc(t.notes)}</p>`:''}
+ ${x.l.map(({d,i})=>`<div class="leg"><strong>${fmt(d.date,{weekday:'long',day:'numeric',month:'long'})}${d.time?', '+esc(d.time):''}</strong><p>Pickup: ${esc(d.pickup||'not set')}</p><p>Route: ${esc(d.drops||'not set')}</p><p>Vehicle: ${esc(veh(d.vehicle)?.reg||'not set')}</p>${d.notes?`<p>${esc(d.notes)}</p>`:''}<div class="row">${k==='yes'||k==='done'?`<button class="${d.done?'':'go'}" data-done="${esc(t.id)}|${i}">${d.done?'Done, tap to undo':x.l.length>1?'Day done':'Trip done'}</button>`:''}${d.pickup?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.pickup+', South Africa')}">Pickup on map</a>`:''}</div></div>`).join('')}
+ ${k==='new'||k==='no'?`<div class="leg">${k==='no'?`<p class="tag no" style="margin-bottom:10px">You declined this${x.l.find(y=>y.d.why)?`: ${esc(x.l.find(y=>y.d.why).d.why)}`:''}</p>`:''}<div class="row"><button class="go" style="flex:1" data-yes="${esc(t.id)}">Accept trip</button>${k==='new'?`<button class="danger" data-no="${esc(t.id)}">Decline</button>`:''}</div></div>`:''}</div>`};
+ $('trips').innerHTML=[['new','Please accept'],['yes','Your trips'],['no','Declined'],['done','Done']].map(([k,h])=>{const l=mine.filter(x=>st(x)===k);return l.length?`<h2>${h} (${l.length})</h2>${l.map(job).join('')}`:''}).join('')||'<h2>No trips yet</h2><p class="soft">Trips the office gives you will show here.</p>';
+}
+/* tour form */
+const opts=(k,val,dates)=>{const list=k==='vehicle'?S.vehicles:S.drivers;
+ return `<option value="">${k==='vehicle'?'Choose a vehicle':'Choose a driver'}</option>`+list.map(x=>{const b=dates.some(d=>busy(k,x.id,d,D.id));
+ return `<option value="${esc(x.id)}" ${x.id===val?'selected':''} ${x.off&&x.id!==val?'disabled':''}>${esc(k==='vehicle'?vname(x):x.name)}${x.off?' (off the road)':b?' (already booked)':''}</option>`}).join('')+(k==='vehicle'?'<option value="+">Add a new vehicle...</option>':'')};
+const blank=date=>({date,time:'',pickup:'',drops:'',vehicle:mainV,driver:mainD,notes:'',done:false,reply:'',why:''});
+function openTour(t,date){
+ if(t){D=copy(t);mainV=D.days[0].vehicle;mainD=D.days[0].driver}else{mainV=mainD='';D={id:id(),fresh:true,name:'',client:'',phone:'',pax:'',trailer:'',notes:'',days:[blank(date)]}}
+ clean=JSON.stringify(D);showTour();
+}
+function showTour(){
+ $('tt').textContent=D.fresh?'New tour':'Edit tour';$('tdel').hidden=$('tcopy').hidden=!!D.fresh;
+ document.querySelectorAll('[data-k]').forEach(e=>e.value=D[e.dataset.k]);
+ drawDays();if(!$('tdlg').open)$('tdlg').showModal();
+}
+function drawDays(){
+ const ds=D.days.map(d=>d.date);$('f-start').value=ds[0];$('f-end').value=ds.at(-1);$('f-end').min=ds[0];
+ $('f-veh').innerHTML=opts('vehicle',mainV,ds);$('f-drv').innerHTML=opts('driver',mainD,ds);
+ const open=[...$('days').children].map(e=>e.open);
+ $('days').innerHTML=D.days.map((d,i)=>{const f=(k,l,x='',c='')=>`<label class="${c}">${l}<input id="d${i}-${k}" data-i="${i}" data-f="${k}" value="${esc(d[k])}" ${x}></label>`;
+ return `<details ${(open[i]??i===0)?'open':''}><summary>Day ${i+1}, ${fmt(d.date)}</summary><div class="g">${f('time','Pickup time','type="time"')}${f('pickup','Pickup place')}${f('drops','Drop-offs and route','','all')}<label class="all">Vehicle<select id="d${i}-vehicle" data-i="${i}" data-f="vehicle">${opts('vehicle',d.vehicle,[d.date])}</select></label><label class="all">Driver<select id="d${i}-driver" data-i="${i}" data-f="driver">${opts('driver',d.driver,[d.date])}</select></label>${f('notes','Notes for this day','','all')}</div></details>`}).join('');
+ warn();
+}
+function warn(){
+ const m=[];D.days.forEach(d=>{const v=busy('vehicle',d.vehicle,d.date,D.id),r=busy('driver',d.driver,d.date,D.id);
+  if(v)m.push(`${fmt(d.date)}: ${veh(d.vehicle)?.reg} is already on ${v.name}.`);if(r)m.push(`${fmt(d.date)}: ${drv(d.driver)?.name} is already driving ${r.name}.`)});
+ for(const i of new Set(D.days.map(d=>d.vehicle))){const v=veh(i);if(v&&+D.pax>+v.seats)m.push(`${v.reg} has ${v.seats} seats, but there are ${D.pax} passengers.`);if(v&&D.trailer&&!v.tow)m.push(`${v.reg} has no tow bar, and this tour needs a trailer.`)}
+ $('warns').innerHTML=m.map(x=>`<p class="warn">${esc(x)}</p>`).join('');
+}
+const setMain=(k,val)=>{const old=k==='vehicle'?mainV:mainD;D.days.forEach(d=>{if(d[k]===old||!d[k])d[k]=val});if(k==='vehicle')mainV=val;else mainD=val;drawDays()};
+$('tform').addEventListener('input',e=>{const s=e.target.dataset;if(s.k){D[s.k]=e.target.value;warn()}else if(s.f&&e.target.value!=='+'){D.days[s.i][s.f]=e.target.value;warn()}});
+$('tform').addEventListener('change',e=>{const t=e.target,v=t.value,s=t.dataset;
+ if(v==='+'){const main=t.id==='f-veh',i=s.i;drawDays();openVeh(null,n=>{if(main)setMain('vehicle',n);else{D.days[i].vehicle=n;drawDays()}});return}
+ if(t.id==='f-veh')setMain('vehicle',v);if(t.id==='f-drv')setMain('driver',v);
+ if(t.id==='f-start'&&v>='2027-01-01'){D.days.forEach((d,i)=>d.date=add(v,i));drawDays()}
+ if(t.id==='f-end'&&v){const a=D.days[0].date,n=Math.min(60,Math.max(1,gap(a,v)+1));while(D.days.length>n)D.days.pop();while(D.days.length<n)D.days.push(blank(add(a,D.days.length)));drawDays()}
+});
+$('tform').addEventListener('submit',async e=>{e.preventDefault();const t=copy(D),fresh=t.fresh,was=S.tours.find(x=>x.id===t.id);delete t.fresh;
+ const ok=await act(()=>putTour(t),()=>{sel=t.days[0].date;ym=sel.slice(0,7);D=null;$('tdlg').close()});if(!ok)return;if(fresh)go('calendar');
+ const again=was&&was.days.some(d=>d.reply&&!S.tours.find(x=>x.id===t.id)?.days.find(x=>x.date===d.date)?.reply);
+ toast(fresh?`${t.name} added on ${fmt(sel)}.`:`${t.name} saved.${again?' The driver must accept the changes.':''}`)});
+let clean='';const tidy=()=>{const d=D;if(d&&JSON.stringify(d)!==clean)toast('Changes not saved.',()=>{D=d;setTimeout(showTour)});$('tdlg').close()};
+$('tcancel').onclick=tidy;$('tdlg').addEventListener('cancel',e=>{e.preventDefault();tidy()});$('tdlg').addEventListener('close',()=>D=null);
+$('tcopy').onclick=()=>{const c=copy(D);c.id=id();c.fresh=true;c.days.forEach(d=>{d.date=add(d.date,7);d.done=false;d.reply=d.why=''});D=c;clean='';showTour();$('tform').scrollTop=0;toast('Copied to the next week. Check the dates, then save.')};
+$('tdel').onclick=async()=>{const t=S.tours.find(x=>x.id===D.id);if(await act(()=>sb.from('tours').delete().eq('id',t.id),()=>$('tdlg').close()))toast(`${t.name} deleted.`,()=>act(()=>putTour(t),()=>toast(`${t.name} is back. Its drivers must accept again.`)))};
+/* vehicles */
+function openVeh(v,cb){V=v?copy(v):{id:id(),reg:'',type:'',seats:'',exp:'',tow:'',toilet:'',off:''};vback=cb;showVeh()}
+function showVeh(){$('vt').textContent=veh(V.id)?'Edit vehicle':'New vehicle';$('verr').hidden=true;document.querySelectorAll('[data-v]').forEach(e=>e.value=V[e.dataset.v]);if(!$('vdlg').open)$('vdlg').showModal()}
+$('vform').addEventListener('input',e=>V[e.target.dataset.v]=e.target.value);
+$('vform').addEventListener('submit',e=>{e.preventDefault();if(!V)return;V.reg=V.reg.trim().toUpperCase();const norm=s=>s.replace(/[^A-Z0-9]/g,'');
+ if(S.vehicles.some(x=>x.id!==V.id&&norm(x.reg)===norm(V.reg))){$('verr').textContent='That registration is already on the list.';$('verr').hidden=false;return}
+ const v=copy(V),cb=vback;act(()=>sb.from('vehicles').upsert(row(v)),()=>{$('vdlg').close();if(cb&&D)cb(v.id);toast(`${v.reg} saved.`)})});
+$('vcancel').onclick=()=>$('vdlg').close();$('vdlg').addEventListener('close',()=>{V=null;vback=null});
+
+$('addveh').onclick=()=>openVeh();
+let P=null;const openDrv=d=>{P=d?copy(d):{id:id(),name:'',phone:''};P.email=S.invites.find(x=>x.driver_id===P.id)?.email||'';showDrv()},showDrv=()=>{$('dt').textContent=drv(P.id)?'Edit driver':'New driver';$('p-name').value=P.name;$('p-phone').value=P.phone;const s=S.staff.find(x=>x.driver_id===P.id);$('p-email').value=s?s.email:P.email;$('p-email').disabled=!!s;$('p-note').textContent=s?'This driver already has a login.':'They open the portal, tap First time here and use this email.';if(!$('ddlg').open)$('ddlg').showModal()};
+$('adddrv').onclick=()=>openDrv();$('dcancel').onclick=()=>$('ddlg').close();$('ddlg').addEventListener('close',()=>P=null);
+$('dform').addEventListener('input',()=>{P.name=$('p-name').value;P.phone=$('p-phone').value;P.email=$('p-email').value});
+$('dform').addEventListener('submit',e=>{e.preventDefault();const d=copy(P),mail=d.email.trim().toLowerCase(),old=S.invites.find(x=>x.driver_id===d.id)?.email||'',has=S.staff.some(x=>x.driver_id===d.id);d.name=d.name.trim();if(!d.name)return;
+ if(!has&&mail&&mail!==old&&[...S.staff,...S.invites].some(x=>x.email===mail))return toast('That email already belongs to another login.');
+ act(async()=>{const a=await sb.from('drivers').upsert({id:d.id,name:d.name,phone:d.phone.trim()});if(a.error||has||mail===old)return a;
+  if(old){const x=await sb.from('invites').delete().eq('email',old);if(x.error)return x}return mail?sb.from('invites').insert({email:mail,role:'driver',driver_id:d.id}):a},()=>{$('ddlg').close();toast(`${d.name} saved.`)})});
+$('oform').addEventListener('submit',e=>{e.preventDefault();const m=$('o-email').value.trim().toLowerCase();if([...S.staff,...S.invites].some(x=>x.email===m))return toast('That email already has access or an invite.');act(()=>sb.from('invites').insert({email:m,role:'office'}),()=>{$('o-email').value='';toast(`${m} invited. Send them the portal link.`)})});
+let N=null;
+$('nform').addEventListener('submit',e=>{e.preventDefault();const t=S.tours.find(x=>x.id===N),why=$('n-why').value;act(()=>sb.rpc('driver_reply',{p_tour:t.id,p_accept:false,p_why:why}),()=>{$('ndlg').close();toast(`${t.name} declined. The office will see it in Alerts.`)})});
+$('ncancel').onclick=()=>$('ndlg').close();
+$('switch').onclick=async()=>{await sb.auth.signOut();leave()};
+$('q').oninput=()=>{q=$('q').value;drawList()};$('state').onchange=drawList;$('period').onchange=()=>{period=$('period').value;drawTracker()};
+const shift=n=>{const d=dt(ym+'-01');d.setUTCMonth(d.getUTCMonth()+n);const m=d.toISOString().slice(0,7);if(m<'2027-01')return;ym=m;sel=today.startsWith(ym)?today:ym+'-01';draw()};
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').hidden=today<'2027-01-01';$('today').onclick=()=>{sel=today;ym=today.slice(0,7);draw()};
+let x0,y0;$('weeks').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+$('weeks').addEventListener('touchend',e=>{const t=e.changedTouches[0],x=t.clientX-x0;if(Math.abs(x)>60&&Math.abs(t.clientY-y0)<50){e.preventDefault();shift(x<0?1:-1)}});
+document.addEventListener('keydown',e=>{if(who?.role!=='office'||view!=='calendar'||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ const n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!n)return;const d=add(sel,n);if(d<'2027-01-01')return;e.preventDefault();sel=d;ym=d.slice(0,7);draw();document.querySelector(`[data-day="${d}"]`)?.focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.go)go(s.go);
+ else if(s.tour)openTour(S.tours.find(t=>t.id===s.tour));
+ else if(s.day){sel=s.day;ym=sel.slice(0,7);draw();document.querySelector(`[data-day="${sel}"]`)?.focus({preventScroll:true})}
+ else if('add' in s)openTour(null,sel);
+ else if(s.find){q=s.find;$('state').value='';go('tours')}
+ else if(s.ved)openVeh(veh(s.ved));
+ else if(s.ded)openDrv(drv(s.ded));
+ else if(s.vdel){const v=veh(s.vdel);if(used('vehicle',v.id))toast(`${v.reg} is on a tour. Move that tour first, or mark it off the road.`);else act(()=>sb.from('vehicles').delete().eq('id',v.id),()=>toast(`${v.reg} removed.`,()=>act(()=>sb.from('vehicles').insert(row(v)))))}
+ else if(s.ddel){const d=drv(s.ddel);if(used('driver',d.id))toast(`${d.name} is on a tour. Give that tour to someone else first.`);else act(()=>sb.from('drivers').delete().eq('id',d.id),()=>toast(`${d.name} removed.`))}
+ else if(s.sdel)act(()=>sb.from('staff').delete().eq('user_id',s.sdel),()=>toast('Access removed.'))
+ else if(s.idel)act(()=>sb.from('invites').delete().eq('email',s.idel),()=>toast('Invite cancelled.'))
+ else if(s.mode)setMode(s.mode);
+ else if('mypass' in s)askPass(false);
+ else if(s.yes){const t=S.tours.find(x=>x.id===s.yes);act(()=>sb.rpc('driver_reply',{p_tour:t.id,p_accept:true}),()=>toast(`${t.name} accepted.`))}
+ else if(s.no){N=s.no;$('n-name').textContent=S.tours.find(x=>x.id===N).name;$('n-why').value='';$('ndlg').showModal()}
+ else if(s.done){const[t,i]=s.done.split('|'),d=S.tours.find(x=>x.id===t).days[i];act(()=>sb.rpc('driver_done',{p_day:d.id,p_done:!d.done}))}
+});
+if(VIEWS.includes(location.hash.slice(1)))view=location.hash.slice(1);
+let first=false;
+function askPass(f){first=f;$('pt').textContent=f?'Choose your own password?':'Change password';$('pintro').hidden=!f;$('pkeep').textContent=f?'Keep this password':'Cancel';$('n-pass').value='';$('perr').hidden=true;if(!$('pdlg').open)$('pdlg').showModal()}
+async function keepPass(){$('pdlg').close();if(first){const{error}=await sb.rpc('password_answered');if(error)toast(plain(error))}}
+$('pkeep').onclick=keepPass;$('pdlg').addEventListener('cancel',e=>{e.preventDefault();keepPass()});
+$('pform').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;if(b)b.disabled=true;$('perr').hidden=true;
+ try{const{error}=await sb.auth.updateUser({password:$('n-pass').value});if(error)throw error;$('n-pass').value='';await keepPass();toast('Your password is changed.')}
+ catch(x){$('perr').textContent=plain(x);$('perr').hidden=false}finally{if(b)b.disabled=false}});
+let mode='in',chan=null,opening=null;
+const say=m=>{$('amsg').textContent=m;$('amsg').hidden=!m};
+function setMode(m,msg=''){mode=m;say(msg);
+ $('lede').textContent={in:'Staff sign in',up:'Use the email address the office invited, and choose your own password.',forgot:'We’ll email you a link to choose a new password.',reset:'Choose a new password.'}[m];
+ $('a-go').textContent={in:'Sign in',up:'Create my login',forgot:'Send the link',reset:'Save password'}[m];
+ $('passlabel').textContent=m==='in'?'Password':'New password, at least 8 characters';$('a-pass').autocomplete=m==='in'?'current-password':'new-password';$('a-pass').value='';
+ $('l-email').hidden=$('a-email').disabled=m==='reset';$('l-pass').hidden=$('a-pass').disabled=m==='forgot';
+ document.querySelectorAll('#alinks [data-mode]').forEach(b=>b.hidden=m==='reset'||(b.dataset.mode==='in')===(m==='in'))}
+function leave(m,msg){who=null;$('toast').hidden=true;S={tours:[],vehicles:[],drivers:[],staff:[],invites:[]};if(chan){sb.removeChannel(chan);chan=null}document.querySelectorAll('dialog[open]').forEach(d=>d.close());setMode(m||'in',msg);draw()}
+async function open(){
+ const{data:{session}}=await sb.auth.getSession();if(!session)return leave();
+ const{data:role,error}=await sb.rpc('claim_access');if(error)throw error;
+ if(!role){await sb.auth.signOut();return leave('in',`${session.user.email} doesn’t have access yet. Ask the office to invite it, then sign in again.`)}
+ const{data:me,error:e2}=await sb.from('staff').select('driver_id,is_super,password_asked').eq('user_id',session.user.id).single();if(e2)throw e2;
+ who={role,id:me.driver_id,uid:session.user.id,sup:me.is_super};await load();draw();
+ if(!me.password_asked){if(session.user.user_metadata?.chose_password)sb.rpc('password_answered').then(()=>{});else askPass(true)}
+ let t;const soon=()=>{clearTimeout(t);t=setTimeout(refresh,400)};
+ if(!chan){chan=sb.channel('diary');for(const x of['tours','tour_days','vehicles','drivers'])chan.on('postgres_changes',{event:'*',schema:'public',table:x},soon);chan.subscribe()}
+}
+const enter=()=>opening??=open().catch(e=>leave('in',plain(e))).finally(()=>opening=null);
+/* others' changes: redraw, but never while someone is typing in a form */
+async function refresh(){if(!who||working||document.querySelector('dialog[open]')||/^(INPUT|SELECT)$/.test(document.activeElement?.tagName))return;try{await load();draw()}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});setInterval(()=>{if(!document.hidden)refresh()},60000);
+$('auth').addEventListener('submit',async e=>{e.preventDefault();const email=$('a-email').value.trim().toLowerCase(),password=$('a-pass').value,b=$('a-go');b.disabled=true;say('');
+ try{let x;
+  if(mode==='in'){x=await sb.auth.signInWithPassword({email,password});if(x.error)throw x.error;await enter()}
+  else if(mode==='up'){x=await sb.auth.signUp({email,password,options:{emailRedirectTo:HOME,data:{chose_password:true}}});if(x.error)throw x.error;if(x.data.session)await enter();else setMode('in','Check your email and tap the link to confirm, then sign in here.')}
+  else if(mode==='forgot'){x=await sb.auth.resetPasswordForEmail(email,{redirectTo:HOME});if(x.error)throw x.error;setMode('in','If that email has a login, a link is on its way.')}
+  else{x=await sb.auth.updateUser({password});if(x.error)throw x.error;await enter()}
+ }catch(err){say(/invalid login/i.test(err.message)?'That email and password don’t match.':/not confirmed/i.test(err.message)?'Confirm your email first. Look for the link we sent you.':plain(err))}finally{b.disabled=false}});
+const linkError=new URLSearchParams(location.hash.slice(1)).get('error_description');
+let recovering=/type=recovery/.test(location.hash);
+sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;setTimeout(()=>leave('reset'))}else if(ev==='SIGNED_OUT'&&who)setTimeout(()=>leave())});
+setMode('in');
+if(linkError)leave('in',linkError);else sb.auth.getSession().then(()=>recovering?leave('reset'):enter()).catch(e=>leave('in',plain(e)));
+}
+</script>
+</body>
+</html>
